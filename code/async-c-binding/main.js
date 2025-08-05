@@ -1,6 +1,6 @@
 const addon = require("./build/Release/addon.node");
 
-const number = 9200;
+const number = 10;
 
 function doFibonacci(n, callback) {
   console.log(`Calculating Fibonacci(${n}) asynchronously...`);
@@ -22,72 +22,23 @@ async function calcFibonacci(n) {
         reject(err);
         return;
       }
-      console.log(`Fibonacci(${n}) = ${result}`);
-      resolve();
+      resolve(result);
     });
   });
 }
 
-// function calculateFibonacciIteratively(n) {
-//   let a = 0,
-//     b = 1,
-//     next;
-//   for (let i = 0; i <= n; ++i) {
-//     if (i <= 1) {
-//       next = i;
-//     } else {
-//       next = a + b;
-//       a = b;
-//       b = next;
-//     }
-//   }
-
-//   return next;
-// }
-
 async function main() {
-  //   doFibonacci(number, () => {
-  //     console.log("Heavy task is done! Main thread was not blocked.");
-  //   });
-  performance.mark("start-async");
-  await calcFibonacci(number).then(() => {
+  console.log("Starting the heavy task...");
+  calcFibonacci(number).then((result) => {
+    console.log(`Fibonacci(${number}) = ${result}`);
     console.log("Heavy task is done! Main thread was not blocked.");
   });
-  performance.mark("end-async");
-  console.log(
-    performance.measure("async-fibonacci", "start-async", "end-async")
-  );
-  console.log("Main thread is waiting");
 
-  performance.mark("start-sync");
-  console.log(
-    `Calculating Fibonacci(${number}) iteratively:`,
-    calculateFibonacciIteratively(number)
-  );
-  performance.mark("end-sync");
-  console.log(performance.measure("sync-fibonacci", "start-sync", "end-sync"));
-  console.log("This synchronous calculation will block the main thread.");
+  console.log("Main thread is not blocked and can do other things.");
+  for (let i = 0; i < 20; i++) {
+    console.log(i);
+  }
+  console.log("Main thread is done with other tasks.");
 }
 
 main();
-
-// console.log("Starting the heavy task...");
-
-// doFibonacci(number, () => {
-//   console.log("Heavy task is done! Main thread was not blocked.");
-// });
-
-// // This will log immediately, proving the main thread is not blocked.
-// console.log("Main thread is free to do other things.");
-
-// // // We can even set a short timer to show the main thread is still active
-// // // setTimeout(() => {
-// // //   console.log("...and here is proof that the main thread was responsive!");
-// // // }, 1000);
-
-// // function calculateFibonacciRecursively(n) {
-// //   if (n <= 1) return n;
-// //   return (
-// //     calculateFibonacciRecursively(n - 1) + calculateFibonacciRecursively(n - 2)
-// //   );
-// // }

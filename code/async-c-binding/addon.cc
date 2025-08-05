@@ -16,7 +16,9 @@ void ExecuteWork(napi_env env, void *data)
 {
     MyData *myData = static_cast<MyData *>(data);
 
-    printf("C++ started work on input: %d\n", myData->input);
+    // printf("C++ started work on input: %d\n", myData->input);
+
+    std::this_thread::sleep_for(std::chrono::milliseconds(1000)); // Simulate some initial delay
 
     // Simulate a long-running, CPU-intensive task
     auto start = std::chrono::high_resolution_clock::now();
@@ -39,11 +41,11 @@ void ExecuteWork(napi_env env, void *data)
 
     myData->result = next;
 
-    printf("C++ finished work on input: %d, result: %ld\n", myData->input, myData->result);
+    // printf("C++ finished work on input: %d, result: %ld\n", myData->input, myData->result);
 
     auto end = std::chrono::high_resolution_clock::now();
     std::chrono::duration<double> diff = end - start;
-    printf("C++ work finished in %.10f seconds\n", diff.count());
+    // printf("C++ work finished in %.10f seconds\n", diff.count());
 }
 
 // This function runs back on the main JavaScript thread.

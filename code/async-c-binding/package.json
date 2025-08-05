@@ -4,7 +4,7 @@
   "main": "index.js",
   "scripts": {
     "build": "node-gyp-build",
-    "main": "node run main.js"
+    "start": "node main.js"
   },
   "keywords": [],
   "author": "",
