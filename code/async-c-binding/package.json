@@ -1,0 +1,18 @@
+{
+  "name": "javascript-session",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "build": "node-gyp-build",
+    "main": "node run main.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "devDependencies": {
+    "node-addon-api": "^8.5.0",
+    "node-gyp": "^11.3.0",
+    "node-gyp-build": "^4.8.4"
+  }
+}
